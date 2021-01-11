@@ -29,14 +29,14 @@ CI/CD could be triggered manually.
 1. The auto built docker image location<br>
 [https://hub.docker.com/repository/docker/gfengster/cake-manager](https://hub.docker.com/repository/docker/gfengster/cake-manager)
 2. Pull docker image built in GitHub from DockerHub<br>
-`docker pull registry.hub.docker.com/gfengster/cake-manager:latest`
+`docker pull gfengster/cake-manager:latest`
 3. Create a container and run the application<br>
 `docker run -p 8080:8080 -p 18080:18080 gfengster/cake-manager`
 
 ## Using the application
+Note: Before run the application make sure port 8080, 18080 are free.
 1. List all cakes in table with browser<br>
 [http://localhost:8080](http://localhost:8080)
-
 2. Retrieve all cakes in JSON format<br>
 [http://localhost:8080/cakes](http://localhost:8080/cakes)
 3. Retrieve a cake with id in JSON format<br>
@@ -44,7 +44,7 @@ CI/CD could be triggered manually.
 For example<br>
 [http://localhost:8080/cakes/2](http://localhost:8080/cakes/2)
 4. Create a cake with browser<br>
-[http://www.localhost:8080/create](http://www.localhost:8080/create)
+[http://www.localhost:8080/create.html](http://www.localhost:8080/create.html)
 5. Create a cake with curl in terminal<br>
 `echo '{"title":"GFeng cake","desc":"My favourite cake is self made","image":"https://content.sponge.co.uk/sponge-heroes/_conceptHeroWide1x/Vegan-main-concpets2.jpg"}' | curl -X POST -d @-  http://localhost:8080/cakes --header "Content-Type:application/json"`
 6. Check the created cake in browser<br>
